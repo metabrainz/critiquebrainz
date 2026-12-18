@@ -121,9 +121,9 @@ def get_all_votes(review_id):
             revision = row.id
             if revision not in votes:
                 votes[revision] = {'positive': 0, 'negative': 0}
-            if row.vote:  # True = positive
+            if row.vote is True:  # True = positive
                 votes[revision]['positive'] += 1
-            else:  # False = negative
+            elif row.vote is False:  # False = negative
                 votes[revision]['negative'] += 1
     return votes
 
