@@ -53,7 +53,7 @@ def create_app(debug=None, config_path=None):
         app.debug = debug
     if app.debug and app.config['SECRET_KEY']:
         app.init_debug_toolbar()
-        app.jinja_options['undefined'] = jinja2.StrictUndefined
+        app.jinja_env.undefined = jinja2.StrictUndefined
 
     if app.debug:
         logger = logging.getLogger('critiquebrainz')
@@ -70,9 +70,9 @@ def create_app(debug=None, config_path=None):
     # Sentry
     from brainzutils import sentry
 
-    dsn = sentry_config=app.config.get("LOG_SENTRY")
-    if dsn:
-        sentry.init_sentry(dsn)
+    sentry_config = app .config.get("LOG_SENTRY")
+    if sentry_config:
+        sentry.init_sentry(Sentry_config)
 
     # CritiqueBrainz Database
     from critiquebrainz import db as critiquebrainz_db
@@ -80,7 +80,6 @@ def create_app(debug=None, config_path=None):
 
     add_robots(app)
 
-    # BookBrainz Database
     import critiquebrainz.frontend.external.bookbrainz_db as bookbrainz_db
     bookbrainz_db.init_db_engine(app.config.get("BB_DATABASE_URI"))
 
