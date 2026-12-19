@@ -145,6 +145,19 @@
   {{ _('Review by %(user)s', user=user_string) }}
 {% endmacro %}
 
+{% macro review_list_entry(review) %}
+  {% if review.text %}
+    <a href="{{ url_for('review.entity', id=review.id) }}">
+      {{ _('by %(reviewer)s', reviewer=review.user.display_name) }}
+    </a>
+  {% else %}
+    {{ _('by %(reviewer)s', reviewer=review.user.display_name) }}
+  {% endif %}
+  {% if review.rating %}
+    <input type="number" class="rating" value="{{ review.rating }}" data-readonly data-inline />
+  {% endif %}
+{% endmacro %}
+
 {% macro show_external_reviews(reviews) %}
   {% if reviews %}
     {% for review in reviews %}
