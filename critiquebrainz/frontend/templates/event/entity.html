@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import show_avg_rating, entity_rate_form, show_external_reviews, show_review_buttons with context %}
+{% from 'macros.html' import show_avg_rating, entity_rate_form, show_external_reviews, show_review_buttons, review_list_entry with context %}
 {% from 'common.html' import rating_script with context %}
 
 {% block title %}{{ event.name }} - CritiqueBrainz{% endblock %}
@@ -65,9 +65,7 @@
             {% for review in reviews %}
               <tr data-review-id="{{ review.id }}">
                 <td>
-                  <a href="{{ url_for('review.entity', id=review.id) }}">
-                    {{ _('by %(reviewer)s', reviewer=review.user.display_name) }}
-                  </a>
+                  {{ review_list_entry(review) }}
                 </td>
                 <td>{{ review.published_on | date }}</td>
                 <td>{{ review.votes_positive_count }}/{{ review.votes_negative_count }}</td>
