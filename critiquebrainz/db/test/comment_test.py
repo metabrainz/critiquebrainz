@@ -21,7 +21,6 @@ import critiquebrainz.db.comment as db_comment
 import critiquebrainz.db.license as db_license
 import critiquebrainz.db.review as db_review
 import critiquebrainz.db.users as db_users
-
 from critiquebrainz.data.testing import DataTestCase
 from critiquebrainz.db.user import User
 
@@ -172,4 +171,20 @@ class CommentTestCase(DataTestCase):
         count = db_comment.count_comments(review_id=self.review['id'])
         self.assertEqual(count, 2)
         count = db_comment.count_comments(review_id=self.review['id'], user_id=self.user.id)
+        self.assertEqual(count, 1)
+
+    def test_count_comments_excludes_hidden_comments(self):
+        visible = db_comment.create(
+            user_id=self.user.id,
+            review_id=self.review['id'],
+            text='this comment should be counted',
+        )
+        hidden = db_comment.create(
+            user_id=self.user_2.id,
+            review_id=self.review['id'],
+            text='this comment should not be counted',
+        )
+        db_comment.update(hidden['id'], is_hidden=True)
+
+        count = db_comment.count_comments(review_id=self.review['id'])
         self.assertEqual(count, 1)
