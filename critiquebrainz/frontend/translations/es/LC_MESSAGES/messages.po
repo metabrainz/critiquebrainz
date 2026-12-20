@@ -11,13 +11,14 @@
 # Robert Schneider <robertschneider1999.rs@gmail.com>, 2019
 # Robert Schneider <robertschv@gmail.com>, 2019-2020
 # Stich Lilo <fitifag378@inbov03.com>, 2020
+# pablodebahia86 <mz07pablo@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: CritiqueBrainz\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2023-08-31 13:30+0100\n"
-"PO-Revision-Date: 2023-08-29 23:27+0000\n"
-"Last-Translator: Philipp Wolfer <ph.wolfer@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 18:13+0000\n"
+"Last-Translator: pablodebahia86 <mz07pablo@gmail.com>\n"
 "Language-Team: Spanish <https://translations.metabrainz.org/projects/"
 "critiquebrainz/frontend/es/>\n"
 "Language: es\n"
@@ -25,7 +26,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 "Generated-By: Babel 2.9.0\n"
 
 #: critiquebrainz/frontend/external/mbspotify.py:53
@@ -2260,7 +2261,7 @@ msgstr ""
 
 #: critiquebrainz/frontend/templates/review/modify/base.html:21
 msgid "Rating:"
-msgstr "Clasificación"
+msgstr "Clasificación:"
 
 #: critiquebrainz/frontend/templates/review/modify/base.html:26
 #, python-format
