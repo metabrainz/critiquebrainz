@@ -17,6 +17,7 @@ class User(AdminMixin):
         self.musicbrainz_username = user.get('musicbrainz_username')
         self.user_ref = user.get('user_ref')
         self.is_blocked = user.get('is_blocked', False)
+        self.is_moderator = user.get('is_moderator', False)
         self.license_choice = user.get('license_choice', None)
         self.musicbrainz_row_id = user.get('musicbrainz_row_id', None)
     

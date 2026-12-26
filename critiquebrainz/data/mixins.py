@@ -6,7 +6,8 @@ class AdminMixin(UserMixin):
     """Allows a method to check if the current user is admin."""
 
     def is_admin(self):
-        return self.musicbrainz_username in current_app.config['ADMINS']
+        return self.is_moderator
+
 
 
 class AnonymousUser(AnonymousUserMixin):

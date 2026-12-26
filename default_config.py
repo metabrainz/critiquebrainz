@@ -52,9 +52,6 @@ SUPPORTED_LANGUAGES = [
 # Maximum number of popular reviews to fetch for index
 POPULAR_REVIEWS_LIMIT = 6
 
-# List of administrators (MusicBrainz usernames as strings)
-ADMINS = []
-
 # Email address to send notifications of reported reviews to
 ADMIN_NOTIFICATION_EMAIL_ADDRESS = None
 

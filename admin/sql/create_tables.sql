@@ -115,6 +115,7 @@ CREATE TABLE "user" (
     musicbrainz_id      VARCHAR,
     musicbrainz_row_id  INTEGER,
     is_blocked          BOOLEAN     NOT NULL DEFAULT False,
+    is_moderator        BOOLEAN     NOT NULL DEFAULT False,
     license_choice      VARCHAR,
     last_login          TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT TIMESTAMP 'epoch'
 );

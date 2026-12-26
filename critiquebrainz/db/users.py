@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import sqlalchemy
 
 from critiquebrainz import db
+from critiquebrainz.db import exceptions
 
 
 USER_GET_COLUMNS = [
@@ -16,6 +17,7 @@ USER_GET_COLUMNS = [
     'COALESCE(musicbrainz_id, id::text) AS user_ref',
     'license_choice',
     'is_blocked',
+    'is_moderator',
 ]
 
 
@@ -138,6 +140,7 @@ def create(**user_data):
     musicbrainz_username = user_data.pop('musicbrainz_username', None)
     email = user_data.pop('email', None)
     is_blocked = user_data.pop('is_blocked', False)
+    is_moderator = user_data.pop('is_moderator', False)
     license_choice = user_data.pop('license_choice', None)
     musicbrainz_row_id = user_data.pop('musicbrainz_row_id', None)
     if user_data:
@@ -352,6 +355,51 @@ def block(user_id):
             WHERE id = :user_id
         """), {
             "user_id": user_id
+        })
+
+def get_moderators():
+    """Get all users who are moderators.
+
+    Returns:
+        List of user dictionaries with is_moderator = True.
+    """
+    with db.engine.connect() as connection:
+        result = connection.execute(sqlalchemy.text("""
+            SELECT {columns}
+              FROM "user"
+             WHERE is_moderator = TRUE
+        """.format(columns=','.join(USER_GET_COLUMNS))))
+        rows = result.mappings()
+        return [dict(row) for row in rows]
+
+
+def set_moderator(musicbrainz_username, is_moderator, force=False):
+    """Set moderator status of the user.
+
+    Args:
+        musicbrainz_username (str): MusicBrainz username of the user.
+        is_moderator (bool): True to grant moderator privileges, False to revoke.
+        force (bool): If True, creates a user row when none exists yet.
+    """
+    user = get_by_mbid(musicbrainz_username)
+    if not user:
+        if force:
+            create(
+                display_name=musicbrainz_username,
+                musicbrainz_username=musicbrainz_username,
+            )
+        else:
+            raise NoDataFoundException(
+                f"Can't change moderator status of {musicbrainz_username} because this user doesn't exist."
+            )
+    with db.engine.begin() as connection:
+        connection.execute(sqlalchemy.text("""
+            UPDATE "user"
+               SET is_moderator = :is_moderator
+             WHERE LOWER(musicbrainz_id) = LOWER(:musicbrainz_username)
+        """), {
+            "musicbrainz_username": musicbrainz_username,
+            "is_moderator": is_moderator,
         })
 
 

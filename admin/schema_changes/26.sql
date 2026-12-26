@@ -1,0 +1,6 @@
+BEGIN;
+
+ALTER TABLE "user"
+    ADD COLUMN is_moderator BOOLEAN NOT NULL DEFAULT False;
+
+COMMIT;

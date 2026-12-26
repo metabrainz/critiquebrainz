@@ -39,7 +39,6 @@ METABRAINZ_WEBHOOK_SECRET = ""
 # OTHER STUFF
 
 # List of administrators (MusicBrainz usernames as strings)
-ADMINS = []
 
 # Mail server
 #MAIL_SERVER = 'localhost'
