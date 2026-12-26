@@ -64,8 +64,5 @@ SMTP_PORT = {{.Port}}
 
 # List of MusicBrainz usernames of people that are allowed to access
 # admin section of the website. Usernames are case-sensetive!
-ADMINS = [
-    {{template "KEY_ARRAY" "admins"}}
-]
 
 ADMIN_NOTIFICATION_EMAIL_ADDRESS = '''{{template "KEY" "admin_notification_email_address"}}'''
