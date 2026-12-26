@@ -72,12 +72,17 @@ def handle_user_updated(payload: dict[str, Any], delivery_id: str) -> None:
         logger.info(f"No name or email update in user.updated webhook for user_id={user_id}")
         return
 
-    user = db_users.get_by_mb_row_id(user_id)
+    # Users without a stored row ID can only be found by their old username
+    old_username = payload.get("old", {}).get("name")
+    user = db_users.get_by_mb_row_id(user_id, old_username)
     if not user:
         logger.error(f"User with musicbrainz_row_id={user_id} not found for user.updated webhook")
         return
 
     try:
+        if user["musicbrainz_row_id"] is None:
+            user = db_users.update_mb_row_id(user, user_id)
+
         if new_username:
             user = db_users.update_username(user, new_username)
 
