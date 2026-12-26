@@ -208,3 +208,23 @@ class UserTestCase(DataTestCase):
     def test_get_by_mb_row_id(self):
         user = db_users.get_by_mb_row_id(1)
         self.assertEqual(str(user['id']), self.user1.id)
+
+    def test_get_by_mb_row_id_prefers_row_id_match(self):
+        # The user without a row ID is created first, so it comes first without an ORDER BY
+        db_users.create(display_name="legacy", musicbrainz_username="renamed_user")
+        user = db_users.create(display_name="new", musicbrainz_username="new_user", musicbrainz_row_id=50)
+
+        found = db_users.get_by_mb_row_id(50, "renamed_user")
+        self.assertEqual(found['id'], user['id'])
+
+    def test_get_or_create_stores_row_id_of_user_without_one(self):
+        user = db_users.create(display_name="legacy", musicbrainz_username="legacy_user")
+        self.assertIsNone(user["musicbrainz_row_id"])
+
+        found = db_users.get_or_create(10, "legacy_user", new_user_data={
+            "display_name": "legacy_user",
+        })
+
+        self.assertEqual(found["id"], user["id"])
+        self.assertEqual(found["musicbrainz_row_id"], 10)
+        self.assertEqual(db_users.get_by_id(user["id"])["musicbrainz_row_id"], 10)

@@ -237,6 +237,8 @@ def get_or_create(musicbrainz_row_id, musicbrainz_username, new_user_data):
             musicbrainz_username=musicbrainz_username,
             **new_user_data
         )
+    elif user["musicbrainz_row_id"] is None:
+        user = update_mb_row_id(user, musicbrainz_row_id)
     return user
 
 
@@ -738,11 +740,37 @@ def get_by_mb_row_id(musicbrainz_row_id, musicbrainz_id=None):
               FROM "user"
              WHERE musicbrainz_row_id = :musicbrainz_row_id
              {optional_filter}
+          ORDER BY musicbrainz_row_id IS NULL
         """.format(columns=','.join(USER_GET_COLUMNS), optional_filter=filter_str)), filter_data)
         row = result.mappings().first()
         if row:
             return dict(row)
         return None
+
+
+def update_mb_row_id(user, musicbrainz_row_id):
+    """ Set the MusicBrainz row ID of a user that does not have one yet
+
+    Users created before MusicBrainz row IDs were stored can only be found
+    by their MusicBrainz username, which stops working once they are renamed.
+
+    Args:
+        user: critiquebrainz user
+        musicbrainz_row_id (int): the MusicBrainz row ID of the user
+    """
+    with db.engine.begin() as connection:
+        connection.execute(sqlalchemy.text("""
+            UPDATE "user"
+               SET musicbrainz_row_id = :musicbrainz_row_id
+             WHERE id = :cb_id
+        """), {
+            "cb_id": user["id"],
+            "musicbrainz_row_id": musicbrainz_row_id,
+        })
+
+    user = dict(user)
+    user["musicbrainz_row_id"] = musicbrainz_row_id
+    return user
 
 
 def update_last_login(user_id):
