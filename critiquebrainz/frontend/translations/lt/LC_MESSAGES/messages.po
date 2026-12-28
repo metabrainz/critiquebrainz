@@ -3,13 +3,13 @@
 # This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2023.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2025.
-# Vaclovas Intas <gateway_31@protonmail.com>, 2025.
+# Vaclovas Intas <gateway_31@protonmail.com>, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2023-08-31 13:30+0100\n"
-"PO-Revision-Date: 2025-10-09 20:02+0000\n"
+"PO-Revision-Date: 2026-12-28 18:13+0000\n"
 "Last-Translator: Vaclovas Intas <gateway_31@protonmail.com>\n"
 "Language-Team: Lithuanian <https://translations.metabrainz.org/projects/"
 "critiquebrainz/frontend/lt/>\n"
@@ -17,10 +17,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural="
-"(n % 10 == 1 && (n % 100 < 11 || n % 100 > 19)) ? 0 : "
-"((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? 1 : 2);\n"
-"X-Generator: Weblate 5.13.3\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > "
+"19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? "
+"1 : 2);\n"
+"X-Generator: Weblate 2026.12.2\n"
 "Generated-By: Babel 2.12.1\n"
 
 #: critiquebrainz/frontend/external/mbspotify.py:53
@@ -53,7 +53,7 @@ msgstr "„Allmusic“"
 #: critiquebrainz/frontend/external/relationships/artist.py:35
 #: critiquebrainz/frontend/external/relationships/label.py:22
 msgid "Bandcamp"
-msgstr "„Bandcamo“"
+msgstr "„Bandcamp“"
 
 #: critiquebrainz/frontend/external/relationships/artist.py:36
 #: critiquebrainz/frontend/external/relationships/label.py:23
@@ -2730,131 +2730,141 @@ msgstr ""
 #: critiquebrainz/frontend/views/review.py:248
 #: critiquebrainz/frontend/views/review.py:279
 msgid "The revision(s) you are looking for does not exist."
-msgstr ""
+msgstr "Jūsų ieškomos (-ų) modifikacijos (-ų) nėra."
 
 #: critiquebrainz/frontend/views/review.py:301
 msgid "Please choose an entity to review."
-msgstr ""
+msgstr "Pasirinkite apžvelgti esybę."
 
 #: critiquebrainz/frontend/views/review.py:308
 msgid ""
 "You are not allowed to write new reviews because your account has been "
 "blocked by a moderator."
 msgstr ""
+"Jums neleidžiama rašyti naujų apžvalgų, nes jūsų paskyrą užblokavo "
+"prižiūrėtojas."
 
 #: critiquebrainz/frontend/views/review.py:322
 msgid "You have already published a review for this entity"
-msgstr ""
+msgstr "Jau paskelbėte apžvalgą apie šią esybę."
 
 #: critiquebrainz/frontend/views/review.py:326
 msgid "You have exceeded your limit of reviews per day."
-msgstr ""
+msgstr "Viršijote dienos apžvalgų ribą."
 
 #: critiquebrainz/frontend/views/review.py:343
 msgid "Review has been saved!"
-msgstr ""
+msgstr "Apžvalga išsaugota."
 
 #: critiquebrainz/frontend/views/review.py:345
 msgid "Review has been published!"
-msgstr ""
+msgstr "Apžvalga paskelbta."
 
 #: critiquebrainz/frontend/views/review.py:355
 msgid "You can only write a review for an entity that exists on MusicBrainz!"
 msgstr ""
+"Apžvalgą galite parašyti tik apie esybę, kuri yra „MusicBrainz“ duomenų "
+"bazėje."
 
 #: critiquebrainz/frontend/views/review.py:364
 msgid "Please provide some text or a rating for this review."
-msgstr ""
+msgstr "Pateikite tekstą arba vertinimą šiai apžvalgai."
 
 #: critiquebrainz/frontend/views/review.py:375
 msgid "Only author can edit this review."
-msgstr ""
+msgstr "Šią apžvalgą gali redaguoti tik autorius."
 
 #: critiquebrainz/frontend/views/review.py:417
 msgid ""
 "Changing license of a published review                or converting a "
 "published review back to drafts is not allowed."
 msgstr ""
+"Neleidžiama keisti paskelbtos apžvalgos licencijos                arba ją "
+"konvertuoti atgal į juodraščius."
 
 #: critiquebrainz/frontend/views/review.py:420
 msgid "Review has been updated."
-msgstr ""
+msgstr "Apžvalga atnaujinta."
 
 #: critiquebrainz/frontend/views/review.py:448
 msgid "Only the author or an admin can delete this review."
-msgstr ""
+msgstr "Šią apžvalgą gali ištrinti tik autorius arba administratorius."
 
 #: critiquebrainz/frontend/views/review.py:451
 msgid "Review has been deleted."
-msgstr ""
+msgstr "Apžvalga ištrinta."
 
 #: critiquebrainz/frontend/views/review.py:471
 msgid "You cannot rate your own review."
-msgstr ""
+msgstr "Negalite įvertinti savo paties apžvalgos."
 
 #: critiquebrainz/frontend/views/review.py:474
 msgid "You have exceeded your limit of votes per day."
-msgstr ""
+msgstr "Viršijote savo dienos balsavimų ribą."
 
 #: critiquebrainz/frontend/views/review.py:477
 msgid ""
 "You are not allowed to rate this review because your account has been "
 "blocked by a moderator."
 msgstr ""
+"Jums neleidžiama įvertinti šios apžvalgos, nes jūsų paskyrą užblokavo "
+"prižiūrėtojas."
 
 #: critiquebrainz/frontend/views/review.py:487
 msgid "You have rated this review!"
-msgstr ""
+msgstr "Įvertinote šią apžvalgą."
 
 #: critiquebrainz/frontend/views/review.py:499
 msgid "You have deleted your vote for this review!"
-msgstr ""
+msgstr "Ištrinote savo balsavimą už šią apžvalgą."
 
 #: critiquebrainz/frontend/views/review.py:502
 msgid "This review is not rated yet."
-msgstr ""
+msgstr "Ši apžvalga dar nėra įvertinta."
 
 #: critiquebrainz/frontend/views/review.py:513
 msgid "You cannot report your own review."
-msgstr ""
+msgstr "Negalite pranešti apie savo paties apžvalgą."
 
 #: critiquebrainz/frontend/views/review.py:517
 msgid ""
 "You are not allowed to report this review because your account has been "
 "blocked by a moderator."
 msgstr ""
+"Negalite pranešti apie šią apžvalgą, nes jūsų paskyrą užblokavo "
+"prižiūrėtojas."
 
 #: critiquebrainz/frontend/views/review.py:524
 msgid "You have already reported this review."
-msgstr ""
+msgstr "Jau pranešėte apie šią apžvalgą."
 
 #: critiquebrainz/frontend/views/review.py:535
 msgid "Review has been reported."
-msgstr ""
+msgstr "Apžvalga pranešta."
 
 #: critiquebrainz/frontend/views/review.py:547
 msgid "Review is already hidden."
-msgstr ""
+msgstr "Apžvalga jau paslėpta."
 
 #: critiquebrainz/frontend/views/review.py:569
 msgid "Review is not hidden."
-msgstr ""
+msgstr "Apžvalga nėra paslėpta."
 
 #: critiquebrainz/frontend/views/review.py:577
 msgid "Review is not hidden anymore."
-msgstr ""
+msgstr "Apžvalga nebėra paslėpta."
 
 #: critiquebrainz/frontend/views/user.py:83
 msgid "This account is already blocked."
-msgstr ""
+msgstr "Ši paskyra jau užblokuota."
 
 #: critiquebrainz/frontend/views/user.py:91
 msgid "This user account has been blocked."
-msgstr ""
+msgstr "Ši naudotojo paskyra užblokuota."
 
 #: critiquebrainz/frontend/views/user.py:107
 msgid "This account is not blocked."
-msgstr ""
+msgstr "Ši paskyra nėra užblokuota."
 
 #: critiquebrainz/frontend/views/user.py:115
 msgid "This user account has been unblocked."
